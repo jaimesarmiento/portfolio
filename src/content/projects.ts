@@ -42,13 +42,14 @@ export const projects: Project[] = [
     year: '2026',
     category: 'Booking platform',
     description:
-      'A product in development: online booking and returning customers for barbershops and beauty salons in Peru. Businesses share a booking page and manage their agenda, team, services and customers, with rebooking suggestions and WhatsApp reminders. The database itself rules out double bookings, and a demo mode shows the product without an account.',
+      'A product in development: online booking and returning customers for barbershops and beauty salons in Peru. Businesses share a booking page and manage their agenda, team, services and customers, with rebooking suggestions and WhatsApp reminders. The database itself rules out double bookings, and the live demo runs entirely in the browser, without an account.',
     tools: ['React', 'TypeScript', 'Hono', 'PostgreSQL', 'Drizzle'],
     sample: false,
     tone: 'yellow',
     image: intiPanel,
     alt: 'Inti Reserve demo panel for a sample barbershop, showing today’s bookings, estimated income, no-show rate and customers due to return.',
     repository: 'https://github.com/romariosc15/inti-reserve',
+    demo: 'https://inti.jaimesarmiento.dev',
   },
   {
     id: 'chapa11',

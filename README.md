@@ -77,7 +77,7 @@ The site is live at https://jaimesarmiento.dev, deployed by Cloudflare Workers B
 - The `*.workers.dev` addresses are turned off in `wrangler.jsonc`, so the site exists only at its domain.
 - The site is registered in Google Search Console with `sitemap.xml`.
 
-Still to do: the Chapa11, Inti Reserve and Ranti Store repository links work only once those repositories are public.
+Still to do: the Chapa11 repository link works only once that repository is public.
 
 ## Search engines and social previews
 
