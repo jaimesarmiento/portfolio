@@ -5,6 +5,7 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
+const badge = project.sample ? 'Sample' : project.demo ? 'Live demo' : 'In development';
 ---
 
 <article
@@ -38,8 +39,13 @@ const { project } = Astro.props;
         </span>
       )}
     </span>
-    <span class:list={['project-badge', { 'is-real': !project.sample }]}>
-      {project.sample ? 'Sample' : 'In development'}
+    <span
+      class:list={[
+        'project-badge',
+        { 'is-real': !project.sample, 'is-live': badge === 'Live demo' },
+      ]}
+    >
+      {badge}
     </span>
     <span class="project-arrow" aria-hidden="true">
       ↗

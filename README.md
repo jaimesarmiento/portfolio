@@ -60,7 +60,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 - `src/content/profile.ts`: CV information, highlights, technology stack, education, languages and contact details.
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
-- `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A project can still be flagged `sample: true`, which labels its card “Sample”.
+- `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A card’s badge reads “Live demo” when the project has a `demo` address and “In development” otherwise; `sample: true` labels it “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
 - `public/Jaime_Sarmiento_CV_EN_2026.pdf`: the English CV supplied by the user, with only its email changed to `hello@jaimesarmiento.dev`.
 
