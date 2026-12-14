@@ -51,9 +51,9 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 - Fixed header with a pill navigation bar and a mobile menu disclosure (Escape closes it).
 - Hero with role, short introduction, contact and CV actions, and a technology marquee. A remembered "Pause animations" control stops the marquee and floating shapes (WCAG 2.2.2); with reduced motion nothing moves and the marquee wraps into a static list.
-- Highlights band with four color stat cards.
-- Experience timeline with a sticky panel that follows the role being read (the last role whose top passed 55% of the viewport).
 - A project carousel on a native scroll-snap rail, with previous/next buttons, a counter, a progress bar and mouse dragging; touch keeps native scrolling. Each card opens a detail dialog with focus restoration.
+- Experience timeline with a sticky panel that follows the role being read (the last role whose top passed 55% of the viewport).
+- Highlights band with four color stat cards.
 - Education and learning cards, and a contact section with email, profiles, city, time zone and live local time.
 
 ## Content
