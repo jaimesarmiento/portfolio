@@ -538,7 +538,7 @@ h2 {
   color: #fff;
 }
 /* One striped divider at the top of each dark band. Dark bands alternate with light sections
-   (highlights, work, contact), so two dividers never stack. */
+   (work, highlights, contact), so two dividers never stack. */
 .band-dark::before {
   content: '';
   position: absolute;

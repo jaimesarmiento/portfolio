@@ -166,7 +166,7 @@ test('looping hero animations can be paused and the choice is remembered', async
 test('the navigation marks the section in view as current', async ({ page }) => {
   const link = (hash: string) => page.locator(`.header-nav a[href="${hash}"]`);
   await expect(page.locator('.header-nav a[aria-current]')).toHaveCount(0);
-  for (const hash of ['#work', '#education']) {
+  for (const hash of ['#work', '#experience', '#education']) {
     await page
       .locator(hash)
       .evaluate((section) =>
