@@ -59,7 +59,8 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
     'href',
     'https://github.com/romariosc15/chapa-11',
   );
-  // Chapa11 has no live demo, so only the repository link shows.
+  // Chapa11 has no live demo, so its badge says so and only the repository link shows.
+  await expect(trigger).toContainText('In development');
   await expect(dialog.getByText('View live demo')).toBeHidden();
   for (let step = 0; step < 4; step++) {
     await page.keyboard.press('Tab');
@@ -76,6 +77,7 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
   await expect(trigger).toBeFocused();
   // Ranti Store links to its live demo as well as its repository.
   const ranti = page.getByRole('button', { name: /Ranti Store/ });
+  await expect(ranti).toContainText('Live demo');
   await ranti.click();
   await expect(page.getByRole('link', { name: /View live demo/ })).toHaveAttribute(
     'href',
