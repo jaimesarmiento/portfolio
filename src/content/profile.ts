@@ -103,7 +103,7 @@ export const experience: Job[] = [
 ];
 
 export const highlights = [
-  { value: '6+', label: 'Years building for the web', tone: 'blue' },
+  { value: '7+', label: 'Years building for the web', tone: 'blue' },
   { value: '4', label: 'Companies, from agency to global teams', tone: 'yellow' },
   { value: '5+', label: 'Years working fully remote', tone: 'green' },
   { value: '3', label: 'Personal products in progress', tone: 'coral' },
