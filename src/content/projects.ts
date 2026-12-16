@@ -39,7 +39,7 @@ export const projects: Project[] = [
       en: 'Ranti Store home page with a search bar, product categories, a laptop sale banner and promotions for Yape payments and free shipping.',
       es: 'Página de inicio de Ranti Store con un buscador, categorías de productos, un banner de ofertas en laptops y promociones de pago con Yape y envío gratis.',
     },
-    repository: 'https://github.com/romariosc15/ranti-store',
+    repository: 'https://github.com/jaimesarmiento/ranti-store',
     demo: 'https://ranti.jaimesarmiento.dev',
   },
   {
@@ -59,7 +59,7 @@ export const projects: Project[] = [
       en: 'Inti Reserve demo panel for a sample barbershop, showing today’s bookings, estimated income, no-show rate and customers due to return.',
       es: 'Panel de demo de Inti Reserve para una barbería de ejemplo, con las reservas del día, los ingresos estimados, la tasa de inasistencia y los clientes que deberían volver.',
     },
-    repository: 'https://github.com/romariosc15/inti-reserve',
+    repository: 'https://github.com/jaimesarmiento/inti-reserve',
     demo: 'https://inti.jaimesarmiento.dev',
   },
   {
@@ -79,6 +79,6 @@ export const projects: Project[] = [
       en: 'Chapa11 Adivina el jugador daily challenge, with the first clue, a player search field and four optional clues to unlock.',
       es: 'Reto diario de Adivina el jugador en Chapa11, con la primera pista, un buscador de jugadores y cuatro pistas opcionales por desbloquear.',
     },
-    repository: 'https://github.com/romariosc15/chapa-11',
+    repository: 'https://github.com/jaimesarmiento/chapa-11',
   },
 ];
