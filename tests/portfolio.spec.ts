@@ -245,3 +245,39 @@ test('the page and an open project dialog pass automated accessibility checks', 
   const dialogResults = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(dialogResults.violations).toEqual([]);
 });
+
+test('the Spanish version is translated and links to the English one', async ({
+  page,
+  request,
+}) => {
+  // The English page offers the Spanish version, which links back.
+  await page.getByRole('link', { name: /Leer en español/ }).click();
+  await expect(page).toHaveURL(/\/es\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('desarrollador frontend');
+  await expect(page.locator('[data-job]').first()).toContainText('May 2024 — Actualidad');
+  await expect(page.locator('[data-local-time]')).toHaveText(/\d{1,2}:\d{2}.*hora local$/);
+  // The Spanish page offers the Spanish CV.
+  const cvURL = await page.getByRole('link', { name: /Descargar CV/ }).getAttribute('href');
+  expect(cvURL).toContain('_ES_');
+  const response = await request.get(cvURL!);
+  expect(response.headers()['content-type']).toContain('application/pdf');
+  // Script-driven text follows the page language too.
+  await page.setViewportSize({ width: 375, height: 800 });
+  const toggle = page.getByRole('button', { name: 'Abrir menú' });
+  await toggle.click();
+  await expect(page.getByRole('button', { name: 'Cerrar menú' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: /Inti Reserve/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Inti Reserve' });
+  await expect(dialog.getByRole('link', { name: /Ver demo en vivo/ })).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+  await page.keyboard.press('Escape');
+  await page.getByRole('link', { name: /Read in English/ }).click();
+  await expect(page).toHaveURL(/:\d+\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});

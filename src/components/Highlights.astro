@@ -1,23 +1,28 @@
 ---
+import { getStrings, toLocale } from '../i18n';
 import { highlights } from '../content/profile';
+const locale = toLocale(Astro.currentLocale);
+const t = getStrings(locale);
+const [titleStart, titleAccent] = t.highlightsTitle;
 ---
 
 <section class="band band-dark" aria-labelledby="highlights-title">
   <div class="wrap">
     <div class="section-head section-head-split">
       <div>
-        <p class="eyebrow">The numbers behind the work</p>
+        <p class="eyebrow">{t.highlightsEyebrow}</p>
         <h2 id="highlights-title">
-          Years of shipping, built for <em>people.</em>
+          {titleStart}
+          <em>{titleAccent}</em>
         </h2>
       </div>
-      <p class="section-note">From a local agency in Ilo to distributed product teams.</p>
+      <p class="section-note">{t.highlightsNote}</p>
     </div>
     <ul class="stat-grid">
       {highlights.map((item) => (
         <li class:list={['stat-card', `tone-${item.tone}`]}>
           <span class="stat-value">{item.value}</span>
-          <span class="stat-label">{item.label}</span>
+          <span class="stat-label">{item.label[locale]}</span>
         </li>
       ))}
     </ul>

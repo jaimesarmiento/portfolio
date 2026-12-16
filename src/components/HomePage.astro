@@ -1,0 +1,26 @@
+---
+// The whole one-page portfolio, shared by the English and Spanish routes.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Highlights from './Highlights.astro';
+import Experience from './Experience.astro';
+import Work from './Work.astro';
+import Education from './Education.astro';
+import Contact from './Contact.astro';
+import ProjectDialog from './ProjectDialog.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main id="content">
+    <Hero />
+    <Work />
+    <Experience />
+    <Highlights />
+    <Education />
+    <Contact />
+  </main>
+  <ProjectDialog />
+  <script src="../scripts/interactions.ts"></script>
+</BaseLayout>

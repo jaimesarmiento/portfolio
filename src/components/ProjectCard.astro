@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import type { Project } from '../content/projects';
+import { getStrings, toLocale } from '../i18n';
 interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const badge = project.sample ? 'Sample' : project.demo ? 'Live demo' : 'In development';
+const locale = toLocale(Astro.currentLocale);
+const { badges } = getStrings(locale);
+const status = project.sample ? 'sample' : project.demo ? 'live' : 'development';
 ---
 
 <article
@@ -17,7 +20,7 @@ const badge = project.sample ? 'Sample' : project.demo ? 'Live demo' : 'In devel
     class="project-button"
     data-project
     data-title={project.title}
-    data-description={project.description}
+    data-description={project.description[locale]}
     data-tools={project.tools.join(' · ')}
     data-url={project.repository}
     data-demo={project.demo}
@@ -40,12 +43,9 @@ const badge = project.sample ? 'Sample' : project.demo ? 'Live demo' : 'In devel
       )}
     </span>
     <span
-      class:list={[
-        'project-badge',
-        { 'is-real': !project.sample, 'is-live': badge === 'Live demo' },
-      ]}
+      class:list={['project-badge', { 'is-real': !project.sample, 'is-live': status === 'live' }]}
     >
-      {badge}
+      {badges[status]}
     </span>
     <span class="project-arrow" aria-hidden="true">
       ↗
@@ -53,7 +53,7 @@ const badge = project.sample ? 'Sample' : project.demo ? 'Live demo' : 'In devel
     <span class="project-info">
       <span class="project-title">{project.title}</span>
       <span id={`${project.id}-meta`} class="project-meta">
-        {project.year} · {project.category}
+        {project.year} · {project.category[locale]}
       </span>
     </span>
   </button>

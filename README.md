@@ -1,6 +1,6 @@
 # Jaime Sarmiento’s portfolio
 
-The portfolio of Jaime Sarmiento, published at https://jaimesarmiento.dev. Built with static Astro pages, self-hosted Instrument Sans and Playfair Display, native CSS and a small interaction script. All source identifiers, comments, documentation and interface copy use English.
+The portfolio of Jaime Sarmiento, published at https://jaimesarmiento.dev. Built with static Astro pages, self-hosted Instrument Sans and Playfair Display, native CSS and a small interaction script. The site is bilingual, English at `/` and Spanish at `/es/`, with a language switch in the header; source identifiers, comments and documentation use English.
 
 ## Development
 
@@ -25,7 +25,7 @@ The portfolio of Jaime Sarmiento, published at https://jaimesarmiento.dev. Built
 
 Before the first browser test, run `npx playwright install chromium`. On Linux, use `npx playwright install --with-deps chromium` to include system dependencies. For a complete verification, run `npm run verify`; when running `npm test` directly after editing application files, build first.
 
-Tests start their own preview server with `npm run preview:test` at `http://127.0.0.1:4322`, independently of the development server. The scenarios run in both desktop and mobile projects and cover section navigation, the CV response, contact details, experience highlighting, project dialogs and focus restoration, the project carousel buttons and mouse drag, the animation pause control, the mobile menu, narrow layouts, and automated WCAG A/AA checks with axe. Automated accessibility checks complement manual keyboard and screen-reader review; they do not establish full WCAG conformance.
+Tests start their own preview server with `npm run preview:test` at `http://127.0.0.1:4322`, independently of the development server. The scenarios run in both desktop and mobile projects and cover section navigation, the CV response, contact details, experience highlighting, project dialogs and focus restoration, the project carousel buttons and mouse drag, the animation pause control, the mobile menu, narrow layouts, the Spanish version and its language switch, and automated WCAG A/AA checks with axe. Automated accessibility checks complement manual keyboard and screen-reader review; they do not establish full WCAG conformance.
 
 Failure screenshots, traces and the HTML report are written to ignored `test-results/` and `playwright-report/` directories. Use `npx playwright show-report` to inspect the latest report.
 
@@ -38,7 +38,9 @@ Quality tools are development-only dependencies. The `minimatch` override uses a
 - `src/layouts/BaseLayout.astro`: document metadata, social cards, structured data, fonts and global styles.
 - `src/pages/index.astro`: page composition.
 - `src/pages/404.astro`: not-found page (never indexed) with links back home and to the projects.
-- `src/pages/robots.txt.ts` and `src/pages/sitemap.xml.ts`: crawling rules and sitemap, based on `SITE_URL`.
+- `src/pages/index.astro` and `src/pages/es/index.astro`: the English and Spanish pages, both rendering `src/components/HomePage.astro`. Components read the page language from `Astro.currentLocale` (Astro i18n routing in `astro.config.mjs`).
+- `src/i18n/index.ts`: interface strings in both languages, month formatting and language helpers.
+- `src/pages/robots.txt.ts` and `src/pages/sitemap.xml.ts`: crawling rules and a sitemap that lists both languages with their alternates, based on `SITE_URL`.
 - `src/components/`: header, hero, highlights, experience, work, project card and dialog, education and contact.
 - `src/scripts/interactions.ts`: header state, animation pause control, mobile menu, experience highlighting, project carousel, project dialog and local time.
 - `src/styles/global.css`: shared native CSS.
@@ -58,11 +60,11 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 ## Content
 
-- `src/content/profile.ts`: CV information, highlights, technology stack, education, languages and contact details.
+- `src/content/profile.ts` and `src/content/projects.ts`: CV information, highlights, technology stack, education, languages, contact details and projects, with English and Spanish text side by side.
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
 - `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A card’s badge reads “Live demo” when the project has a `demo` address and “In development” otherwise; `sample: true` labels it “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
-- `public/Jaime_Sarmiento_CV_EN_2026.pdf`: the English CV supplied by the user, with only its email changed to `hello@jaimesarmiento.dev`.
+- `public/Jaime_Sarmiento_CV_EN_2026.pdf` and `public/Jaime_Sarmiento_CV_ES_2026.pdf`: the English CV supplied by the user and its Spanish translation, both listing `developer@jaimesarmiento.dev`. Each language version of the site links its own CV.
 
 ## Section anchors
 
@@ -87,7 +89,7 @@ Build with the public address to publish:
 SITE_URL=https://your-domain.example npm run build
 ```
 
-With `SITE_URL`, the page gets a canonical URL, Open Graph and Twitter card tags with `og-image.png`, and `robots.txt` allows crawling and points to `sitemap.xml`. Without it, as in local and preview builds, the page sends `noindex, nofollow` and `robots.txt` disallows crawling. Both builds include the title, description and `Person` structured data (JSON-LD) with profiles and certifications. The 404 page is never indexed.
+With `SITE_URL`, each language page gets a canonical URL, `hreflang` alternates for both languages (English as `x-default`), Open Graph and Twitter card tags with `og-image.png`, and `robots.txt` allows crawling and points to `sitemap.xml`. Without it, as in local and preview builds, the page sends `noindex, nofollow` and `robots.txt` disallows crawling. Both builds include the title, description and `Person` structured data (JSON-LD) with profiles and certifications. The 404 page is never indexed and carries both languages, since Cloudflare serves one 404 page for every missing URL.
 
 ## Deployment (Cloudflare Workers)
 

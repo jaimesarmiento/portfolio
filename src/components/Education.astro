@@ -1,59 +1,67 @@
 ---
+import { formatMonth, getStrings, toLocale } from '../i18n';
 import { courses, education, languages, learning } from '../content/profile';
-const monthYear = new Intl.DateTimeFormat('en-US', {
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-const formatIssued = (issued: string) => monthYear.format(new Date(`${issued}-01T00:00:00Z`));
+const locale = toLocale(Astro.currentLocale);
+const t = getStrings(locale);
+const [titleStart, titleAccent, titleEnd] = t.educationTitle;
+// Course titles are never translated, so mark the ones not in the page language.
+const titleLang = (lang: string | undefined) => {
+  const language = lang ?? 'en';
+  return language === locale ? undefined : language;
+};
 ---
 
 <section id="education" class="education wrap" aria-labelledby="education-title">
   <div class="section-head">
-    <p class="eyebrow">Education &amp; learning</p>
+    <p class="eyebrow">{t.educationEyebrow}</p>
     <h2 id="education-title">
-      Still a <em>student</em> of the craft.
+      {titleStart}
+      <em>{titleAccent}</em>
+      {titleEnd}
     </h2>
   </div>
   <!-- Two aligned rows on wide screens: degree + courses, then right now + languages. -->
   <div class="education-grid">
     <article class="edu-card edu-degree tone-blue">
-      <p class="edu-kicker">Degree · {education.period}</p>
-      <h3>{education.degree}</h3>
+      <p class="edu-kicker">
+        {t.degree} · {education.period}
+      </p>
+      <h3>{education.degree[locale]}</h3>
       <p class="edu-school">{education.school}</p>
-      <p class="edu-place">{education.location}</p>
+      <p class="edu-place">{education.location[locale]}</p>
       <span class="edu-mark" aria-hidden="true">
         🎓
       </span>
     </article>
     <article class="edu-card">
-      <h3 class="edu-heading">Courses &amp; certifications</h3>
+      <h3 class="edu-heading">{t.courses}</h3>
       <ul class="edu-list">
         {courses.map((course) => (
           <li>
-            <span lang={course.lang}>{course.title}</span>
+            <span lang={titleLang(course.lang)}>{course.title}</span>
             <span class="edu-list-meta">
-              {course.issuer}, <time datetime={course.issued}>{formatIssued(course.issued)}</time>
+              {course.issuer},{' '}
+              <time datetime={course.issued}>{formatMonth(course.issued, locale)}</time>
             </span>
           </li>
         ))}
       </ul>
     </article>
     <article class="edu-card edu-now tone-yellow">
-      <h3 class="edu-heading">Right now</h3>
+      <h3 class="edu-heading">{t.rightNow}</h3>
       <ul class="now-list">
-        {learning.map((item) => (
+        {learning[locale].map((item) => (
           <li>{item}</li>
         ))}
       </ul>
     </article>
     <article class="edu-card">
-      <h3 class="edu-heading">Languages</h3>
+      <h3 class="edu-heading">{t.languages}</h3>
       <ul class="edu-list">
         {languages.map((language) => (
           <li>
-            <span>{language.name}</span>
-            <span class="edu-list-meta">{language.level}</span>
+            <span>{language.name[locale]}</span>
+            <span class="edu-list-meta">{language.level[locale]}</span>
           </li>
         ))}
       </ul>
