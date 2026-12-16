@@ -2,6 +2,14 @@ import type { Localized } from '../i18n';
 
 export const profile = {
   name: 'Jaime Sarmiento',
+  // Full legal name, as on the CV. With the alternate names below, it helps search engines tie
+  // searches such as "Jaime Romario Sarmiento" or "Romario Sarmiento" to this site.
+  fullName: 'Jaime Romario Sarmiento Condori',
+  alternateNames: [
+    'Jaime Romario Sarmiento Condori',
+    'Jaime Romario Sarmiento',
+    'Romario Sarmiento',
+  ],
   firstName: 'Jaime',
   role: { en: 'Frontend developer', es: 'Desarrollador frontend' } as Localized,
   email: 'hello@jaimesarmiento.dev',
