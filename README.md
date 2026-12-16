@@ -105,7 +105,7 @@ npm run preview:cloudflare
 
 Publishing stays outside the GitHub CI workflow, which only verifies. Cloudflare builds and deploys on its side:
 
-1. In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository** and choose `romariosc15/portfolio`.
+1. In the Cloudflare dashboard, open **Workers & Pages → Create → Import a repository** and choose `jaimesarmiento/portfolio`.
 2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. The Node version comes from `.node-version`.
 3. Under **Settings → Builds → Variables and secrets** (the Production build tab), `SITE_URL` is set to `https://jaimesarmiento.dev`. Preview builds of other branches leave it unset, so they are never indexed.
 4. The domain is attached under the Worker's **Settings → Domains & Routes → Custom domain**.

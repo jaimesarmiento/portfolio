@@ -26,8 +26,8 @@ test('the contact section lists email, profiles, city and time zone', async ({ p
     'href',
     'mailto:hello@jaimesarmiento.dev',
   );
-  await expect(contact.getByRole('link', { name: /romariosarmiento/ })).toBeVisible();
-  await expect(contact.getByRole('link', { name: /@romariosc15/ })).toBeVisible();
+  await expect(contact.getByRole('link', { name: /jaimesarmientodev/ })).toBeVisible();
+  await expect(contact.getByRole('link', { name: /^@jaimesarmiento\b/ })).toBeVisible();
   await expect(contact.getByText('Ilo, Peru')).toBeVisible();
   await expect(contact.getByText(/UTC−5/)).toBeVisible();
   await expect(contact.locator('[data-local-time]')).toHaveText(/\d{1,2}:\d{2}/);
@@ -57,7 +57,7 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
   await expect(dialog.getByRole('button', { name: 'Close project details' })).toBeFocused();
   await expect(dialog.getByRole('link', { name: /View repository/ })).toHaveAttribute(
     'href',
-    'https://github.com/romariosc15/chapa-11',
+    'https://github.com/jaimesarmiento/chapa-11',
   );
   // Chapa11 has no live demo, so its badge says so and only the repository link shows.
   await expect(trigger).toContainText('In development');
