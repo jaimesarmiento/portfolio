@@ -92,7 +92,7 @@ const en = {
   localTime: 'local time',
   availability: 'Availability',
   resume: 'Résumé',
-  footer: (year: number) => `© ${year} Jaime Sarmiento. Built with Astro and CSS.`,
+  footer: (year: number, name: string) => `© ${year} ${name}. Built with Astro and CSS.`,
   backToTop: 'Back to top',
 };
 
@@ -163,7 +163,7 @@ const es: typeof en = {
   localTime: 'hora local',
   availability: 'Disponibilidad',
   resume: 'Currículum',
-  footer: (year: number) => `© ${year} Jaime Sarmiento. Hecho con Astro y CSS.`,
+  footer: (year: number, name: string) => `© ${year} ${name}. Hecho con Astro y CSS.`,
   backToTop: 'Volver arriba',
 };
 
