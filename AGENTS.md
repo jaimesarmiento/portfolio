@@ -1,6 +1,7 @@
 # Personal portfolio
 
-- Use English for source code, identifiers, file and directory names, comments, documentation, interface text and accessibility labels.
+- Use English for source code, identifiers, file and directory names, comments and documentation.
+- The site is bilingual: English at `/` and Spanish at `/es/`. Write interface text and accessibility labels in both languages and keep them in sync: shared strings live in `src/i18n/index.ts` and content text in `src/content/*.ts`, with an `en` and an `es` version of each. Keep job titles, product names and course titles as originally written.
 - Preserve proper nouns, original product names and existing professional account URLs.
 - Use Jaime Sarmiento as the public name.
 - Keep the site in Astro with native CSS and minimal JavaScript. Add dependencies only when they solve a concrete need.

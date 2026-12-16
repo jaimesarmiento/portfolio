@@ -1,4 +1,5 @@
 ---
+// Cloudflare serves this one page for every missing URL in both languages, so it carries both.
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -23,6 +24,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="not-found-lead">
         The link may be old or mistyped. Everything on the portfolio lives on a single page.
       </p>
+      <p class="not-found-lead" lang="es">
+        Esta página no existe. Puede que el enlace sea antiguo o tenga un error.
+      </p>
       <div class="hero-actions">
         <a class="pill pill-dark" href="/">
           Back to home{' '}
@@ -30,10 +34,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             ←
           </span>
         </a>
-        <a class="pill pill-light" href="/#work">
-          See projects{' '}
+        <a class="pill pill-light" href="/es/" hreflang="es" lang="es">
+          Volver al inicio{' '}
           <span class="pill-icon" aria-hidden="true">
-            ↗
+            ←
           </span>
         </a>
       </div>

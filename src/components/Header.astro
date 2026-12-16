@@ -1,18 +1,22 @@
 ---
+import { getStrings, homePath, toLocale } from '../i18n';
+const locale = toLocale(Astro.currentLocale);
+const t = getStrings(locale);
+const other = t.switchLanguage;
 // Keep this in page order: the current-section highlight relies on it.
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#education', label: 'Education' },
+  { href: '#work', label: t.nav.work },
+  { href: '#experience', label: t.nav.experience },
+  { href: '#education', label: t.nav.education },
 ];
 ---
 
 <header class="site-header" data-header>
   <div class="header-bar">
-    <a class="wordmark" href="#home" aria-label="Jaime Sarmiento, home">
+    <a class="wordmark" href="#home" aria-label={t.homeLabel}>
       Jaime<span aria-hidden="true">.</span>
     </a>
-    <nav class="header-nav" aria-label="Main navigation">
+    <nav class="header-nav" aria-label={t.mainNav}>
       <ul id="main-menu" data-menu>
         {links.map((link) => (
           <li>
@@ -20,25 +24,33 @@ const links = [
           </li>
         ))}
         <li class="menu-contact">
-          <a href="#contact">Contact</a>
+          <a href="#contact">{t.nav.contact}</a>
         </li>
       </ul>
     </nav>
-    <a class="pill pill-dark header-cta" href="#contact">
-      Let’s talk{' '}
-      <span class="pill-icon" aria-hidden="true">
-        ↗
-      </span>
-    </a>
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-controls="main-menu"
-      aria-expanded="false"
-      aria-label="Open menu"
-      data-menu-toggle
-    >
-      <span aria-hidden="true"></span>
-    </button>
+    <div class="header-actions">
+      <a class="language-link" href={homePath[other.lang]} hreflang={other.lang} lang={other.lang}>
+        {other.label}
+        <span class="sr-only">, {other.name}</span>
+      </a>
+      <a class="pill pill-dark header-cta" href="#contact">
+        {t.letsTalk}{' '}
+        <span class="pill-icon" aria-hidden="true">
+          ↗
+        </span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-controls="main-menu"
+        aria-expanded="false"
+        aria-label={t.menuOpen}
+        data-label-open={t.menuOpen}
+        data-label-close={t.menuClose}
+        data-menu-toggle
+      >
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 </header>

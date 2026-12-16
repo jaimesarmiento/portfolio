@@ -6,4 +6,13 @@ import { defineConfig } from 'astro/config';
 // robots.txt disallows crawling, so local and preview builds never get indexed.
 const site = process.env.SITE_URL || undefined;
 
-export default defineConfig({ output: 'static', site });
+export default defineConfig({
+  output: 'static',
+  site,
+  // English at /, Spanish at /es/. Components read the page language from Astro.currentLocale.
+  i18n: {
+    locales: ['en', 'es'],
+    defaultLocale: 'en',
+    routing: { prefixDefaultLocale: false },
+  },
+});

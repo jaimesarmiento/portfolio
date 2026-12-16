@@ -283,6 +283,28 @@ h2 {
 .menu-contact {
   display: none;
 }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* Switches to the other language version of the page. */
+.language-link {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding-inline: 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.language-link:hover {
+  background: var(--bg);
+}
 .header-cta {
   padding-block: 5px;
   font-size: 0.93rem;
@@ -1195,6 +1217,9 @@ h2 {
   margin-top: 22px;
   color: var(--muted);
   font-size: 1.08rem;
+}
+.not-found-lead + .not-found-lead {
+  margin-top: 8px;
 }
 .not-found .shape-ring {
   top: 40px;

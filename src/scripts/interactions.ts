@@ -83,7 +83,9 @@ if (header && menuToggle && menu) {
   const setMenu = (open: boolean) => {
     header.classList.toggle('menu-open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    // The labels come from the page, in its language.
+    const label = open ? menuToggle.dataset.labelClose : menuToggle.dataset.labelOpen;
+    if (label) menuToggle.setAttribute('aria-label', label);
   };
   menuToggle.addEventListener('click', () =>
     setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'),
@@ -411,13 +413,15 @@ if (dialog) {
 // Local time next to the time zone in the contact section.
 const clock = document.querySelector<HTMLElement>('[data-local-time]');
 if (clock) {
-  const format = new Intl.DateTimeFormat('en-US', {
+  // Formatted in the page language: "3:05 PM" in English, "3:05 p. m." in Spanish.
+  const pageLang = document.documentElement.lang === 'es' ? 'es-PE' : 'en-US';
+  const format = new Intl.DateTimeFormat(pageLang, {
     timeZone: clock.dataset.zone,
     hour: 'numeric',
     minute: '2-digit',
   });
   const tick = () => {
-    clock.textContent = `${format.format(new Date())} local time`;
+    clock.textContent = `${format.format(new Date())} ${clock.dataset.suffix || 'local time'}`;
     clock.hidden = false;
   };
   tick();

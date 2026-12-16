@@ -1,27 +1,28 @@
 ---
+import { getStrings, toLocale } from '../i18n';
 import { profile } from '../content/profile';
 import { projects } from '../content/projects';
 import ProjectCard from './ProjectCard.astro';
+const t = getStrings(toLocale(Astro.currentLocale));
+const [titleStart, titleAccent] = t.workTitle;
 ---
 
 <section id="work" class="band band-dark work" aria-labelledby="work-title">
   <div class="wrap section-head section-head-split">
     <div>
-      <p class="eyebrow">Projects</p>
+      <p class="eyebrow">{t.projectsEyebrow}</p>
       <h2 id="work-title">
-        The work speaks louder than the <em>CV.</em>
+        {titleStart}
+        <em>{titleAccent}</em>
       </h2>
     </div>
-    <p class="section-note">
-      Products I’m building end to end, from the interface to the database. Open a card for the
-      details and the stack.
-    </p>
+    <p class="section-note">{t.workNote}</p>
   </div>
   <div
     id="project-rail"
     class="project-rail"
     role="region"
-    aria-label="Projects"
+    aria-label={t.projectsRegion}
     tabindex="0"
     data-carousel
   >
@@ -40,7 +41,7 @@ import ProjectCard from './ProjectCard.astro';
         class="carousel-button"
         type="button"
         aria-controls="project-rail"
-        aria-label="Previous project"
+        aria-label={t.previousProject}
         data-carousel-previous
       >
         <span aria-hidden="true">←</span>
@@ -49,16 +50,16 @@ import ProjectCard from './ProjectCard.astro';
         class="carousel-button"
         type="button"
         aria-controls="project-rail"
-        aria-label="Next project"
+        aria-label={t.nextProject}
         data-carousel-next
       >
         <span aria-hidden="true">→</span>
       </button>
       <p class="carousel-status" aria-live="polite">
-        <span class="sr-only">Project</span>
+        <span class="sr-only">{t.projectWord}</span>
         <span data-carousel-current>1</span>
         <span aria-hidden="true"> / </span>
-        <span class="sr-only">of</span>
+        <span class="sr-only">{t.ofWord}</span>
         {projects.length}
       </p>
       <span class="carousel-progress" aria-hidden="true">
@@ -66,7 +67,7 @@ import ProjectCard from './ProjectCard.astro';
       </span>
     </div>
     <a class="pill pill-light" href={profile.github}>
-      More on GitHub{' '}
+      {t.moreOnGithub}{' '}
       <span class="pill-icon" aria-hidden="true">
         ↗
       </span>

@@ -4,6 +4,7 @@ import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource-variable/playfair-display/wght-italic.css';
 import '../styles/global.css';
 import { courses, education, profile, stack } from '../content/profile';
+import { getStrings, homePath, langTag, locales, ogLocale, toLocale } from '../i18n';
 
 interface Props {
   title?: string;
@@ -11,9 +12,25 @@ interface Props {
   /** False for utility pages such as 404: never indexed, no canonical URL or profile data. */
   indexable?: boolean;
 }
+const locale = toLocale(Astro.currentLocale);
+const t = getStrings(locale);
+const defaults = {
+  en: {
+    title: 'Jaime Sarmiento · Frontend developer',
+    description:
+      'Jaime Sarmiento is a frontend developer in Ilo, Peru, building accessible products with Vue, Nuxt and TypeScript for remote teams. Experience, projects and certifications.',
+    imageAlt: 'Jaime Sarmiento, frontend developer. Vue, Nuxt and TypeScript.',
+  },
+  es: {
+    title: 'Jaime Sarmiento · Desarrollador frontend',
+    description:
+      'Jaime Sarmiento es desarrollador frontend en Ilo, Perú, y crea productos accesibles con Vue, Nuxt y TypeScript para equipos remotos. Experiencia, proyectos y certificaciones.',
+    imageAlt: 'Jaime Sarmiento, desarrollador frontend. Vue, Nuxt y TypeScript.',
+  },
+}[locale];
 const {
-  title = 'Jaime Sarmiento · Frontend developer',
-  description = 'Jaime Sarmiento is a frontend developer in Ilo, Peru, building accessible products with Vue, Nuxt and TypeScript for remote teams. Experience, projects and certifications.',
+  title = defaults.title,
+  description = defaults.description,
   indexable = true,
 } = Astro.props;
 
@@ -21,16 +38,25 @@ const {
 const site = Astro.site;
 const canonical = site && indexable ? new URL(Astro.url.pathname, site).href : undefined;
 const ogImage = site ? new URL('/og-image.png', site).href : undefined;
+// Each language version points to the other, so search engines show the right one.
+const alternates =
+  site && indexable
+    ? [
+        ...locales.map((code) => ({ hreflang: code, href: new URL(homePath[code], site).href })),
+        { hreflang: 'x-default', href: new URL(homePath.en, site).href },
+      ]
+    : [];
 
 // Structured data so search engines can show the person behind the portfolio.
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: profile.role,
+  jobTitle: profile.role[locale],
   ...(canonical && { url: canonical }),
   ...(ogImage && { image: ogImage }),
   email: `mailto:${profile.email}`,
+  knowsLanguage: ['es', 'en'],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Ilo',
@@ -49,7 +75,7 @@ const person = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={langTag[locale]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,6 +85,9 @@ const person = {
     {!site && <meta name="robots" content="noindex, nofollow" />}
     {site && !indexable && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((link) => (
+      <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+    ))}
     <meta name="theme-color" content="#faf8f5" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -66,7 +95,11 @@ const person = {
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {indexable &&
+      locales
+        .filter((code) => code !== locale)
+        .map((code) => <meta property="og:locale:alternate" content={ogLocale[code]} />)}
     <meta property="profile:first_name" content={profile.firstName} />
     <meta property="profile:last_name" content="Sarmiento" />
     {canonical && <meta property="og:url" content={canonical} />}
@@ -75,10 +108,7 @@ const person = {
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="Jaime Sarmiento, frontend developer. Vue, Nuxt and TypeScript."
-        />
+        <meta property="og:image:alt" content={defaults.imageAlt} />
       </>
     )}
     <meta name="twitter:card" content="summary_large_image" />
@@ -90,7 +120,7 @@ const person = {
   </head>
   <body>
     <a class="skip-link" href="#content">
-      Skip to content
+      {t.skipLink}
     </a>
     <slot />
   </body>

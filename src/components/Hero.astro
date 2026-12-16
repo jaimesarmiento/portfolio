@@ -1,5 +1,9 @@
 ---
+import { getStrings, toLocale } from '../i18n';
 import { profile, stack } from '../content/profile';
+const locale = toLocale(Astro.currentLocale);
+const t = getStrings(locale);
+const [titleStart, titleAccent, titleEnd] = t.heroTitle;
 ---
 
 <section id="home" class="hero" aria-labelledby="hero-title">
@@ -11,33 +15,32 @@ import { profile, stack } from '../content/profile';
   <div class="wrap hero-inner">
     <p class="status-chip">
       <span class="status-dot" aria-hidden="true"></span>
-      {profile.availability}
+      {profile.availability[locale]}
     </p>
     <h1 id="hero-title">
-      I’m Jaime, a frontend developer who builds <em>thoughtful</em> interfaces.
+      {titleStart}
+      <em>{titleAccent}</em>
+      {titleEnd}
     </h1>
-    <p class="hero-lead">
-      Seven years turning designs into accessible, reliable products with Vue, Nuxt and TypeScript,
-      for remote teams at Globant, Intive and Oktana. Based in {profile.city}.
-    </p>
+    <p class="hero-lead">{t.heroLead(profile.city[locale])}</p>
     <div class="hero-actions">
       <a class="pill pill-dark" href="#contact">
-        Contact me{' '}
+        {t.contactMe}{' '}
         <span class="pill-icon" aria-hidden="true">
           ↗
         </span>
       </a>
-      <a class="pill pill-light" href={profile.cv} download>
-        Download CV{' '}
+      <a class="pill pill-light" href={profile.cv[locale]} download>
+        {t.downloadCv}{' '}
         <span class="pill-icon" aria-hidden="true">
           ↓
         </span>
-        <span class="sr-only">(PDF, English)</span>
+        <span class="sr-only">({t.cvFormat})</span>
       </a>
     </div>
   </div>
   <div class="marquee">
-    <ul class="marquee-track" aria-label="Technologies I work with">
+    <ul class="marquee-track" aria-label={t.technologies}>
       {[...stack, ...stack].map((item, index) => (
         <li aria-hidden={index >= stack.length ? 'true' : undefined}>{item}</li>
       ))}
@@ -47,7 +50,7 @@ import { profile, stack } from '../content/profile';
   <div class="wrap motion-control">
     <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle hidden>
       <span class="motion-icon" aria-hidden="true"></span>
-      Pause animations
+      {t.pauseAnimations}
     </button>
   </div>
 </section>

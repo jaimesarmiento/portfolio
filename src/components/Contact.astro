@@ -1,18 +1,20 @@
 ---
+import { getStrings, toLocale } from '../i18n';
 import { profile } from '../content/profile';
+const locale = toLocale(Astro.currentLocale);
+const t = getStrings(locale);
+const [titleStart, titleAccent] = t.contactTitle;
 const year = new Date().getFullYear();
 ---
 
 <section id="contact" class="band band-dark contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <p class="eyebrow">Contact</p>
+    <p class="eyebrow">{t.contactEyebrow}</p>
     <h2 id="contact-title" class="contact-title">
-      Let’s build something <em>together.</em>
+      {titleStart}
+      <em>{titleAccent}</em>
     </h2>
-    <p class="contact-lead">
-      Have a role, a project or a question? Write to me and I’ll get back to you within a couple of
-      working days.
-    </p>
+    <p class="contact-lead">{t.contactLead}</p>
     <a class="contact-email" href={`mailto:${profile.email}`}>
       {profile.email}
       <span class="pill-icon" aria-hidden="true">
@@ -37,25 +39,31 @@ const year = new Date().getFullYear();
         </dd>
       </div>
       <div class="contact-card">
-        <dt>Based in</dt>
-        <dd>{profile.city}</dd>
+        <dt>{t.basedIn}</dt>
+        <dd>{profile.city[locale]}</dd>
       </div>
       <div class="contact-card">
-        <dt>Time zone</dt>
+        <dt>{t.timeZone}</dt>
         <dd>
           {profile.timeZoneLabel}
-          <span class="local-time" data-local-time data-zone={profile.timeZone} hidden></span>
+          <span
+            class="local-time"
+            data-local-time
+            data-zone={profile.timeZone}
+            data-suffix={t.localTime}
+            hidden
+          ></span>
         </dd>
       </div>
       <div class="contact-card">
-        <dt>Availability</dt>
-        <dd>{profile.availabilityDetail}</dd>
+        <dt>{t.availability}</dt>
+        <dd>{profile.availabilityDetail[locale]}</dd>
       </div>
       <div class="contact-card">
-        <dt>Résumé</dt>
+        <dt>{t.resume}</dt>
         <dd>
-          <a href={profile.cv} download>
-            CV · PDF, English <span aria-hidden="true">↓</span>
+          <a href={profile.cv[locale]} download>
+            CV · {t.cvFormat} <span aria-hidden="true">↓</span>
           </a>
         </dd>
       </div>
@@ -63,9 +71,9 @@ const year = new Date().getFullYear();
   </div>
   <footer class="footer wrap">
     <div class="footer-bottom">
-      <p>© {year} Jaime Sarmiento. Built with Astro and CSS.</p>
+      <p>{t.footer(year)}</p>
       <a href="#home">
-        Back to top <span aria-hidden="true">↑</span>
+        {t.backToTop} <span aria-hidden="true">↑</span>
       </a>
     </div>
   </footer>
