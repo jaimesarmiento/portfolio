@@ -63,7 +63,7 @@ export const experience: Job[] = [
         'Retail: helped migrate sections of the product detail page from Vue 2 to Vue 3, from Options API to Composition API and from Vuex to Pinia.',
         'Retail: released versions of the product page module and integrated them into the microfrontend orchestrator.',
         'Retail: worked with TDD, BEM and design system components under strict accessibility requirements.',
-        'Work in Scrum with designers, testers, product owners and Scrum Masters in Argentina and Peru, and present the features I work on in the monthly release demos for the bank’s teams and leadership.',
+        'Work in Scrum with designers, testers, product owners and Scrum Masters in Argentina, Colombia and Peru, and present the features I work on in the monthly release demos for the bank’s teams and leadership.',
         'Added analytics tracking, joined on-call rotations monitoring production with Datadog, and supported new hires through pair programming.',
       ],
       es: [
@@ -72,7 +72,7 @@ export const experience: Job[] = [
         'Retail: ayudé a migrar secciones de la página de detalle de producto de Vue 2 a Vue 3, de Options API a Composition API y de Vuex a Pinia.',
         'Retail: publiqué versiones del módulo de la página de producto y las integré en el orquestador de microfrontends.',
         'Retail: trabajé con TDD, BEM y componentes del sistema de diseño, con requisitos estrictos de accesibilidad.',
-        'Trabajo en Scrum con diseñadores, testers, product owners y Scrum Masters de Argentina y Perú, y presento las funcionalidades en las que participo en las demos de cada versión mensual, ante equipos y líderes del banco.',
+        'Trabajo en Scrum con diseñadores, testers, product owners y Scrum Masters de Argentina, Colombia y Perú, y presento las funcionalidades en las que participo en las demos de cada versión mensual, ante equipos y líderes del banco.',
         'Implementé seguimiento analítico, participé en guardias monitoreando producción con Datadog y apoyé a nuevos integrantes con programación en pareja.',
       ],
     },
@@ -133,20 +133,22 @@ export const experience: Job[] = [
     end: '2021-10',
     location: remote,
     summary: {
-      en: 'Salesforce development with Lightning Web Components, Apex and React tooling.',
-      es: 'Desarrollo en Salesforce con Lightning Web Components, Apex y herramientas en React.',
+      en: 'A tool for a small Salesforce team that made report demos easier, plus development inside the CRM.',
+      es: 'Una herramienta para facilitar las demos de reportes en Salesforce, en un equipo pequeño, y desarrollo dentro del CRM.',
     },
     highlights: {
       en: [
+        'Built the interface of an app that generates test data for Salesforce report charts, with React, Tailwind CSS and Context API.',
+        'Worked on its Node.js and Express endpoints, which connect to Salesforce through JSforce. One Heroku deployment served both the API and the frontend.',
         'Developed Lightning Web Components and Apex services, querying data with SOQL.',
-        'Contributed to a React and JSforce app that generated demo data for reports.',
       ],
       es: [
+        'Desarrollé la interfaz de una aplicación que genera datos de prueba para los gráficos de reportes de Salesforce, con React, Tailwind CSS y Context API.',
+        'Trabajé en sus endpoints de Node.js y Express, conectados a Salesforce con JSforce. Un solo despliegue en Heroku servía la API y el frontend.',
         'Desarrollé Lightning Web Components y servicios Apex, con consultas SOQL.',
-        'Contribuí a una aplicación en React y JSforce que generaba datos de demostración para reportes.',
       ],
     },
-    tags: ['Salesforce', 'React', 'JavaScript'],
+    tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'Salesforce', 'Heroku'],
   },
   {
     company: 'Innovahora',
