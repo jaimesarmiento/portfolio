@@ -53,7 +53,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 - Fixed header with a pill navigation bar and a mobile menu disclosure (Escape closes it).
 - Hero with role, short introduction, contact and CV actions, and a technology marquee. A remembered "Pause animations" control stops the marquee and floating shapes (WCAG 2.2.2); with reduced motion nothing moves and the marquee wraps into a static list.
-- A project carousel on a native scroll-snap rail, with previous/next buttons, a counter, a progress bar and mouse dragging; touch keeps native scrolling. Each card opens a detail dialog with focus restoration.
+- A project carousel on a native scroll-snap rail, with previous/next buttons, a counter, a progress bar and mouse dragging; touch keeps native scrolling, and the controls hide when every project fits. Each card opens a detail dialog with focus restoration.
 - Experience timeline with a sticky panel that follows the role being read (the last role whose top passed 55% of the viewport).
 - Highlights band with four color stat cards.
 - Education and learning cards, and a contact section with email, profiles, city, time zone and live local time.
@@ -62,7 +62,7 @@ The 2026 redesign uses a warm light background, bold headings with an italic ser
 
 - `src/content/profile.ts` and `src/content/projects.ts`: CV information, highlights, technology stack, education, languages, contact details and projects, with English and Spanish text side by side.
 - `src/content/profile.ts` also holds the courses and certifications, taken from LinkedIn.
-- `src/content/projects.ts`: Ranti Store, Inti Reserve and Chapa11, in carousel order, all in development, with screenshots of the running apps. A card’s badge reads “Live demo” when the project has a `demo` address and “In development” otherwise; `sample: true` labels it “Sample”.
+- `src/content/projects.ts`: the projects in carousel order, all in development, with screenshots of the running apps. `highlight` is the one-line strength shown on the card, and `hidden: true` keeps a project out of the site (currently Chapa11, whose repository is private). A card’s badge reads “Live demo” when the project has a `demo` address and “In development” otherwise; `sample: true` labels it “Sample”.
 - `public/og-image.png`: the 1200×630 social preview image.
 - `public/Jaime_Sarmiento_CV_EN_2026.pdf` and `public/Jaime_Sarmiento_CV_ES_2026.pdf`: the English CV supplied by the user and its Spanish translation, both listing `developer@jaimesarmiento.dev`. Each language version of the site links its own CV.
 
@@ -79,7 +79,7 @@ The site is live at https://jaimesarmiento.dev, deployed by Cloudflare Workers B
 - The `*.workers.dev` addresses are turned off in `wrangler.jsonc`, so the site exists only at its domain.
 - The site is registered in Google Search Console with `sitemap.xml`.
 
-Still to do: the Chapa11 repository link works only once that repository is public.
+Still to do: show Chapa11 again (remove `hidden` in `src/content/projects.ts`) once its repository is public or it has a demo.
 
 ## Search engines and social previews
 

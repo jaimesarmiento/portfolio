@@ -772,6 +772,12 @@ h2 {
 .project-card.is-featured {
   width: 540px;
 }
+/* Two projects fill the content width when both fit side by side. */
+@media (min-width: 1280px) {
+  .project-list:has(> li:nth-child(2):last-child) .is-featured {
+    width: 591px;
+  }
+}
 .project-button {
   position: relative;
   display: block;
@@ -893,7 +899,7 @@ h2 {
   gap: 2px;
   padding: 16px 18px;
   border-radius: 18px;
-  background: #17121fe6;
+  background: #17121ff5;
   color: #fff;
 }
 .project-title {
@@ -905,6 +911,11 @@ h2 {
   font-size: 0.88rem;
   color: var(--on-dark-muted);
 }
+.project-highlight {
+  margin-top: 8px;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
 .project-rail.is-enhanced {
   scrollbar-width: none;
 }
@@ -912,7 +923,7 @@ h2 {
   display: none;
 }
 @media (pointer: fine) {
-  .project-rail.is-enhanced .project-button {
+  .project-rail.is-enhanced:not(.is-static) .project-button {
     cursor: grab;
   }
 }
