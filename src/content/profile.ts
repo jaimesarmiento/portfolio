@@ -261,13 +261,13 @@ export const learning: Localized<string[]> = {
   en: [
     'Building Inti Reserve, online booking and returning customers for barbershops and beauty salons in Peru.',
     'Building Ranti Store, a technology e-commerce site with Nuxt, Supabase and Cloudflare Workers.',
-    'Growing Chapa11, football mini-games with a custom API and PostgreSQL.',
+    'Growing Chapa11, football mini-games with Next.js, Express and PostgreSQL.',
     'Using AI-assisted programming in day-to-day work.',
   ],
   es: [
     'Construyendo Inti Reserve, reservas online y clientes recurrentes para barberías y salones de belleza en Perú.',
     'Construyendo Ranti Store, un e-commerce de tecnología con Nuxt, Supabase y Cloudflare Workers.',
-    'Haciendo crecer Chapa11, minijuegos de fútbol con una API propia y PostgreSQL.',
+    'Haciendo crecer Chapa11, minijuegos de fútbol con Next.js, Express y PostgreSQL.',
     'Usando programación asistida por IA en el día a día.',
   ],
 };
