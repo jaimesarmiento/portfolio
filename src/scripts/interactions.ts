@@ -249,6 +249,11 @@ if (rail && controls) {
 
   let activeIndex = -1;
   const update = () => {
+    // When every project fits there is nothing to scroll, so the controls would be dead weight.
+    const fits = maxScroll() <= 1;
+    controls.hidden = fits;
+    rail.classList.toggle('is-static', fits);
+    rail.tabIndex = fits ? -1 : 0;
     const atStart = rail.scrollLeft <= 1;
     const atEnd = rail.scrollLeft >= maxScroll() - 1;
     let index = 0;
@@ -372,7 +377,6 @@ if (rail && controls) {
   rail.addEventListener('dragstart', (event) => event.preventDefault());
 
   rail.classList.add('is-enhanced');
-  controls.hidden = false;
   update();
 }
 

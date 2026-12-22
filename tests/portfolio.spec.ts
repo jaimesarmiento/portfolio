@@ -50,17 +50,20 @@ test('scrolling through experience highlights the role being read', async ({ pag
 });
 
 test('project dialogs trap focus, close with Escape, and restore focus', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: /Chapa11/ });
+  const trigger = page.getByRole('button', { name: /Inti Reserve/ });
+  // The card states the project's strongest point without opening it.
+  await expect(trigger).toContainText('rules out double bookings');
+  await expect(trigger).toContainText('Live demo');
+  // Every shown project has a demo, so drop this one to cover a project without it.
+  await trigger.evaluate((button) => button.removeAttribute('data-demo'));
   await trigger.click();
-  const dialog = page.getByRole('dialog', { name: 'Chapa11' });
+  const dialog = page.getByRole('dialog', { name: 'Inti Reserve' });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('button', { name: 'Close project details' })).toBeFocused();
   await expect(dialog.getByRole('link', { name: /View repository/ })).toHaveAttribute(
     'href',
-    'https://github.com/jaimesarmiento/chapa-11',
+    'https://github.com/jaimesarmiento/inti-reserve',
   );
-  // Chapa11 has no live demo, so its badge says so and only the repository link shows.
-  await expect(trigger).toContainText('In development');
   await expect(dialog.getByText('View live demo')).toBeHidden();
   for (let step = 0; step < 4; step++) {
     await page.keyboard.press('Tab');
@@ -95,6 +98,8 @@ test('project dialogs trap focus, close with Escape, and restore focus', async (
 });
 
 test('the project carousel moves between projects with its buttons', async ({ page }) => {
+  // Narrow enough that the projects do not all fit.
+  await page.setViewportSize({ width: 800, height: 800 });
   const previous = page.getByRole('button', { name: 'Previous project' });
   const next = page.getByRole('button', { name: 'Next project' });
   const current = page.locator('[data-carousel-current]');
@@ -120,7 +125,16 @@ test('the project carousel moves between projects with its buttons', async ({ pa
   await expect(current).toHaveText(String(await page.locator('.project-list > li').count()));
 });
 
+test('the carousel controls hide when every project fits', async ({ page }) => {
+  const controls = page.locator('[data-carousel-controls]');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(controls).toBeHidden();
+  await page.setViewportSize({ width: 800, height: 800 });
+  await expect(controls).toBeVisible();
+});
+
 test('short mouse drags move the project rail one project without opening it', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 800 });
   const rail = page.locator('[data-carousel]');
   const current = page.locator('[data-carousel-current]');
   await rail.scrollIntoViewIfNeeded();
@@ -241,7 +255,7 @@ test('the page and an open project dialog pass automated accessibility checks', 
   const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
   const pageResults = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(pageResults.violations).toEqual([]);
-  await page.getByRole('button', { name: /Chapa11/ }).click();
+  await page.getByRole('button', { name: /Inti Reserve/ }).click();
   const dialogResults = await new AxeBuilder({ page }).withTags(tags).analyze();
   expect(dialogResults.violations).toEqual([]);
 });

@@ -31,7 +31,7 @@ const status = project.sample ? 'sample' : project.demo ? 'live' : 'development'
           src={project.image}
           alt=""
           widths={[480, 960]}
-          sizes="(max-width: 700px) 80vw, 520px"
+          sizes="(max-width: 700px) 80vw, 600px"
           loading="lazy"
         />
       ) : (
@@ -55,6 +55,7 @@ const status = project.sample ? 'sample' : project.demo ? 'live' : 'development'
       <span id={`${project.id}-meta`} class="project-meta">
         {project.year} · {project.category[locale]}
       </span>
+      <span class="project-highlight">{project.highlight[locale]}</span>
     </span>
   </button>
 </article>
