@@ -63,6 +63,7 @@ export const experience: Job[] = [
         'Retail: helped migrate sections of the product detail page from Vue 2 to Vue 3, from Options API to Composition API and from Vuex to Pinia.',
         'Retail: released versions of the product page module and integrated them into the microfrontend orchestrator.',
         'Retail: worked with TDD, BEM and design system components under strict accessibility requirements.',
+        'Work in Scrum with designers, testers, product owners and Scrum Masters in Argentina and Peru, and present the features I worked on in demos for all the teams.',
         'Added analytics tracking, joined on-call rotations monitoring production with Datadog, and supported new hires through pair programming.',
       ],
       es: [
@@ -71,6 +72,7 @@ export const experience: Job[] = [
         'Retail: ayudé a migrar secciones de la página de detalle de producto de Vue 2 a Vue 3, de Options API a Composition API y de Vuex a Pinia.',
         'Retail: publiqué versiones del módulo de la página de producto y las integré en el orquestador de microfrontends.',
         'Retail: trabajé con TDD, BEM y componentes del sistema de diseño, con requisitos estrictos de accesibilidad.',
+        'Trabajo en Scrum con diseñadores, testers, product owners y Scrum Masters de Argentina y Perú, y presento en demos para todos los equipos las funcionalidades en las que participé.',
         'Implementé seguimiento analítico, participé en guardias monitoreando producción con Datadog y apoyé a nuevos integrantes con programación en pareja.',
       ],
     },
