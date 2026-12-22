@@ -85,22 +85,24 @@ export const experience: Job[] = [
     end: '2023-12',
     location: remote,
     summary: {
-      en: 'Nuxt.js features and the migration of a codebase from Vue 2 to Vue 3.',
-      es: 'Funcionalidades en Nuxt.js y la migración de un código de Vue 2 a Vue 3.',
+      en: 'Property management software for condominiums and apartment buildings, built with Vue, Nuxt.js and Node.js.',
+      es: 'Software de gestión para condominios y edificios de departamentos, con Vue, Nuxt.js y Node.js.',
     },
     highlights: {
       en: [
-        'Delivered Nuxt.js features with unit tests in Jest.',
+        'Maintained and extended the Vue and Nuxt.js app that residents and managers use for complaints, guests, deliveries and announcements, with unit tests in Jest.',
+        'Worked on the new reports module and presented it to the team.',
         'Led migration efforts from Vue 2 to Vue 3.',
-        'Configured CI/CD pipelines and managed releases with Azure DevOps.',
+        'Handled releases through CI/CD in Azure DevOps, for a US company with teammates in Argentina, Ecuador and Peru.',
       ],
       es: [
-        'Desarrollé funcionalidades en Nuxt.js con pruebas unitarias en Jest.',
+        'Mantuve y amplié la aplicación en Vue y Nuxt.js para gestionar quejas, huéspedes, encargos y comunicados de los vecinos, con pruebas unitarias en Jest.',
+        'Trabajé en el nuevo módulo de reportes y lo presenté al equipo.',
         'Lideré la migración de Vue 2 a Vue 3.',
-        'Configuré pipelines de CI/CD y gestioné lanzamientos con Azure DevOps.',
+        'Me encargué de lanzamientos con CI/CD en Azure DevOps, para una empresa de Estados Unidos y con compañeros de Argentina, Ecuador y Perú.',
       ],
     },
-    tags: ['Nuxt.js', 'Jest', 'Azure DevOps'],
+    tags: ['Vue', 'Nuxt.js', 'Jest', 'Azure DevOps'],
   },
   {
     company: 'Globant',
