@@ -586,13 +586,6 @@ h2 {
   background: var(--tone);
   color: var(--on-tone);
 }
-.stat-card::after {
-  content: '↗';
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  font-size: 1.1rem;
-}
 .stat-value {
   font-size: clamp(3.6rem, 6vw, 5rem);
   font-weight: 700;
@@ -1069,6 +1062,7 @@ h2 {
   font-weight: 600;
 }
 .edu-mark {
+  line-height: 1;
   position: absolute;
   top: 18px;
   right: 26px;
@@ -1384,6 +1378,13 @@ h2 {
   .edu-degree,
   .edu-now {
     grid-column: auto;
+  }
+  /* Room above the text for the mortarboard, however many lines the degree takes. */
+  .edu-degree {
+    padding-top: 96px;
+  }
+  .edu-mark {
+    font-size: 3.4rem;
   }
   .project-rail {
     padding-inline: 20px;
