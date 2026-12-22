@@ -12,6 +12,7 @@ export default defineConfig([
     'playwright-report/**',
     'test-results/**',
     '.wrangler/**',
+    '.claude/**',
   ]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
