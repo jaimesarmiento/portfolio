@@ -249,6 +249,31 @@ test('small screens keep the document within the viewport', async ({ page }) => 
   ).toBeTruthy();
 });
 
+test('the degree illustration never covers the text in either language', async ({ page }) => {
+  for (const path of ['/', '/es/']) {
+    await page.goto(path);
+    for (const width of [320, 375, 640, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const overlaps = await page.locator('.edu-degree').evaluate((card) => {
+        const mark = card.querySelector('.edu-mark')!.getBoundingClientRect();
+        // Text lines, not boxes: a heading's box is wider than its words.
+        return [...card.querySelectorAll('p, h3')].some((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return [...range.getClientRects()].some(
+            (line) =>
+              line.right > mark.left &&
+              line.left < mark.right &&
+              line.bottom > mark.top &&
+              line.top < mark.bottom,
+          );
+        });
+      });
+      expect(overlaps, `${path} at ${width}px`).toBe(false);
+    }
+  }
+});
+
 test('the page and an open project dialog pass automated accessibility checks', async ({
   page,
 }) => {
