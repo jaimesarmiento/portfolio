@@ -171,10 +171,12 @@ const es: typeof en = {
 export const translateTag = (tag: string, locale: Locale) =>
   locale === 'es'
     ? ((
-        { 'Design systems': 'Sistemas de diseño', 'REST APIs': 'APIs REST' } as Record<
-          string,
-          string
-        >
+        {
+          'Design systems': 'Sistemas de diseño',
+          Accessibility: 'Accesibilidad',
+          'Unit testing': 'Pruebas unitarias',
+          'REST APIs': 'APIs REST',
+        } as Record<string, string>
       )[tag] ?? tag)
     : tag;
 

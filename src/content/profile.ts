@@ -111,20 +111,22 @@ export const experience: Job[] = [
     end: '2022-11',
     location: remote,
     summary: {
-      en: 'Content delivery through Contentful and custom Node.js REST APIs.',
-      es: 'Entrega de contenido con Contentful y APIs REST propias en Node.js.',
+      en: 'Tax preparation and filing software for a fintech client, including its marketing site.',
+      es: 'Software de preparación y declaración de impuestos para un cliente fintech, incluido su sitio web comercial.',
     },
     highlights: {
       en: [
-        'Integrated Contentful CMS with custom Node.js REST APIs.',
-        'Mentored team members and helped solve development challenges.',
+        'Built Vue 3 features for the marketing site, with plans, resources and help pages that the marketing team edits and previews in Contentful, integrated through Node.js.',
+        'Improved accessibility, wrote unit tests and helped with small migrations from Vue 2 to Vue 3 and from Options API to Composition API.',
+        'Mentored a more junior teammate.',
       ],
       es: [
-        'Integré Contentful CMS con APIs REST propias en Node.js.',
-        'Fui mentor de compañeros y ayudé a resolver retos de desarrollo.',
+        'Desarrollé funcionalidades en Vue 3 para el sitio web, con páginas de planes, recursos y ayuda que el equipo de marketing edita y previsualiza en Contentful, integrado mediante Node.js.',
+        'Mejoré la accesibilidad, escribí pruebas unitarias y ayudé en pequeñas migraciones de Vue 2 a Vue 3 y de Options API a Composition API.',
+        'Fui mentor de una persona más junior del equipo.',
       ],
     },
-    tags: ['Contentful', 'Node.js', 'REST APIs'],
+    tags: ['Vue 3', 'Contentful', 'Node.js', 'Accessibility', 'Unit testing'],
   },
   {
     company: 'Oktana',
@@ -138,17 +140,17 @@ export const experience: Job[] = [
     },
     highlights: {
       en: [
-        'Built the interface of an app that generates test data for Salesforce report charts, with React, Tailwind CSS and Context API.',
-        'Worked on its Node.js and Express endpoints, which connect to Salesforce through JSforce. One Heroku deployment served both the API and the frontend.',
+        'Built most of the interface of an app that generates test data for Salesforce report charts, with React, Tailwind CSS and Context API.',
+        'Worked on its Node.js and Express endpoints, which connect to Salesforce through JSforce and keep sessions in Redis. One Heroku deployment served both the API and the frontend.',
         'Developed Lightning Web Components and Apex services, querying data with SOQL.',
       ],
       es: [
-        'Desarrollé la interfaz de una aplicación que genera datos de prueba para los gráficos de reportes de Salesforce, con React, Tailwind CSS y Context API.',
-        'Trabajé en sus endpoints de Node.js y Express, conectados a Salesforce con JSforce. Un solo despliegue en Heroku servía la API y el frontend.',
+        'Desarrollé la mayor parte de la interfaz de una aplicación que genera datos de prueba para los gráficos de reportes de Salesforce, con React, Tailwind CSS y Context API.',
+        'Trabajé en sus endpoints de Node.js y Express, conectados a Salesforce con JSforce y con sesiones en Redis. Un solo despliegue en Heroku servía la API y el frontend.',
         'Desarrollé Lightning Web Components y servicios Apex, con consultas SOQL.',
       ],
     },
-    tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'Salesforce', 'Heroku'],
+    tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'Redis', 'Salesforce', 'Heroku'],
   },
   {
     company: 'Innovahora',
